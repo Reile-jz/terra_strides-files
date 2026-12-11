@@ -77,6 +77,10 @@ unset($_SESSION['msg']);
                     <a href="#product" class="shopMore" style="color:#fff;text-decoration:none;">Shop More!</a>
                     <?php if (isset($_SESSION['user_id'])): ?>
                         <a href="my_orders.php" style="color:#fff;font-size:14px;text-decoration:none;">My Orders (<?php echo htmlspecialchars($_SESSION['full_name']); ?>)</a>
+                        <?php // Show the Admin Panel link only for admin accounts ?>
+                        <?php if (!empty($_SESSION['is_admin'])): ?>
+                            <a href="admin.php" style="color:#90caf9;font-size:14px;text-decoration:none;">Admin Panel</a>
+                        <?php endif; ?>
                         <a href="process.php?logout=1" style="color:#ff6b6b;font-size:14px;text-decoration:none;">Logout</a>
                     <?php else: ?>
                         <a href="#account" style="color:#ccc;font-size:14px;text-decoration:none;">Sign In</a>

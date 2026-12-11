@@ -62,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $_SESSION['user_id']   = (int) $user['user_id'];
             $_SESSION['full_name'] = $user['full_name'];
             $_SESSION['email']     = $user['email'];
+            // Remember whether this account is an admin (1 = admin, 0 = normal user)
+            $_SESSION['is_admin']  = (int) $user['is_admin'];
             $_SESSION['msg']       = "Welcome back, " . $user['full_name'] . "!";
             header("Location: index.php");
         } else {
