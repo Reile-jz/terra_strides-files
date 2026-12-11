@@ -3,12 +3,15 @@ session_start();
 require_once 'dbh.php';
 
 // Handle Search Bar (GET)
+// Read the text the visitor typed in the search box (?q=...). Trim removes extra spaces.
 $search = trim($_GET['q'] ?? '');
 $not_found = false;
 
+// If a search was typed, look for matching products by title or description
 if ($search !== '') {
     $safe_search = mysqli_real_escape_string($conn, $search);
     $res = mysqli_query($conn, "SELECT * FROM products WHERE title LIKE '%$safe_search%' OR description LIKE '%$safe_search%' ORDER BY product_id ASC");
+    // No matches? Show every product instead and display a notice
     if (mysqli_num_rows($res) === 0) {
         $not_found = true;
         $res = mysqli_query($conn, "SELECT * FROM products ORDER BY product_id ASC");
@@ -17,6 +20,7 @@ if ($search !== '') {
     $res = mysqli_query($conn, "SELECT * FROM products ORDER BY product_id ASC");
 }
 
+// Build a simple PHP list of products so the page and JavaScript can use it
 $products = [];
 while ($row = mysqli_fetch_assoc($res)) {
     $products[] = [
@@ -39,6 +43,7 @@ unset($_SESSION['msg']);
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <!-- Page settings, Google font, and the main stylesheet -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,18 +53,21 @@ unset($_SESSION['msg']);
         <title>Terra Strides</title>
     </head>
     <body>
+        <!-- One-time message banner (set by process.php, then cleared) -->
         <?php if ($msg): ?>
             <div style="background:#111;color:#fff;border-bottom:2px solid green;text-align:center;padding:12px;font-weight:700;">
                 <?php echo htmlspecialchars($msg); ?>
             </div>
         <?php endif; ?>
 
+        <!-- Banner shown when a search had no matches -->
         <?php if ($not_found): ?>
             <div style="background:#333;color:#fff;text-align:center;padding:10px;font-size:14px;">
                 No shoes matched "<?php echo htmlspecialchars($search); ?>" — showing all products.
             </div>
         <?php endif; ?>
 
+        <!-- NAVIGATION: logo, search box, account links, and product menu -->
         <nav id="nav">
             <div class="navTop">
                 <div class="navItem">
@@ -87,6 +95,7 @@ unset($_SESSION['msg']);
                     <?php endif; ?>
                 </div>
             </div>
+            <!-- Product names across the bottom of the nav (click to change slider slide) -->
             <div class="navBottom">
                 <?php foreach ($products as $p): ?>
                     <h3 class="menuItem"><?php echo htmlspecialchars($p['title']); ?></h3>
@@ -97,6 +106,7 @@ unset($_SESSION['msg']);
             </div>
         </nav>
 
+        <!-- HERO SLIDER: one full-width slide per product -->
         <div class="slider">
             <div class="sliderWrapper">
                 <?php foreach ($products as $p): ?>
@@ -113,6 +123,7 @@ unset($_SESSION['msg']);
             </div>
         </div>
 
+        <!-- FOUR FEATURE BADGES: shipping, returns, payment, support -->
         <div class="feature">
             <div class="features">
                 <img src="./img/shipping.png" alt="Free shipping icon" class="featureImg">
@@ -136,6 +147,7 @@ unset($_SESSION['msg']);
             </div>
         </div>
 
+        <!-- FEATURED PRODUCT: picture, details, colors, sizes, and checkout form -->
         <div class="product" id="product">
             <img src="<?php echo htmlspecialchars($products[0]['colors'][0]['img']); ?>" alt="" class="productImg">
             <div class="productDetails">
@@ -143,6 +155,7 @@ unset($_SESSION['msg']);
                 <h2 class="productPrice"><?php echo (int) $products[0]['price']; ?>$</h2>
                 <p class="productDescription"><?php echo htmlspecialchars($products[0]['description']); ?></p>
             </div>
+            <!-- Color swatches and size buttons (JavaScript updates the hidden checkout values) -->
             <div class="colors">
                 <div class="color"></div>
                 <div class="color"></div>
@@ -158,6 +171,7 @@ unset($_SESSION['msg']);
                   <a href="#account"><button type="button" class="productButton">SIGN UP TO BUY</button></a>
                 <?php endif; ?>
 
+            <!-- Checkout popup form (hidden until BUY NOW is clicked) -->
             <form class="payment" action="process.php" method="POST">
                 <input type="hidden" name="action" value="checkout">
                 <input type="hidden" name="product_id" id="checkoutProductId" value="<?php echo (int) $products[0]['id']; ?>">
@@ -188,6 +202,7 @@ unset($_SESSION['msg']);
             </form>
         </div>
 
+        <!-- NEW SEASON PROMO: two photos with a text block in the middle -->
         <div class="newSeason">
             <div class="nsItem">
                 <img src="./gallery/4.png" alt="" class="nsImg">
@@ -205,6 +220,7 @@ unset($_SESSION['msg']);
             </div>
         </div>
 
+        <!-- ABOUT SECTION: company description and quick statistics -->
         <section class="aboutSection" id="about">
             <div class="aboutWrap">
                 <div class="aboutText">
@@ -230,6 +246,7 @@ unset($_SESSION['msg']);
             </div>
         </section>
 
+        <!-- PRODUCTS & SERVICES SECTION: four short service cards -->
         <section class="servicesSection" id="services">
             <div class="sectionHeader">
                 <p class="eyebrow">Products & Services</p>
@@ -255,7 +272,9 @@ unset($_SESSION['msg']);
             </div>
         </section>
 
+        <!-- SIGN IN / SIGN UP SECTION: both forms post to process.php -->
         <section class="authSection" id="account">
+            <!-- Sign In card -->
             <div class="authCard">
                 <h3>Sign In</h3>
                 <form id="signinForm" action="process.php" method="POST" novalidate>
@@ -272,6 +291,7 @@ unset($_SESSION['msg']);
                 </form>
             </div>
 
+            <!-- Sign Up card -->
             <div class="authCard">
                 <h3>Sign Up</h3>
                 <form id="signupForm" action="process.php" method="POST" novalidate>
@@ -297,6 +317,7 @@ unset($_SESSION['msg']);
             </div>
         </section>
 
+        <!-- INQUIRY SECTION: contact form saved into the inquiries table -->
         <section class="inquirySection" id="inquiry">
             <div class="inquiryWrap">
                 <div class="inquiryText">
@@ -333,6 +354,7 @@ unset($_SESSION['msg']);
             </div>
         </section>
 
+        <!-- FOOTER: brand, quick links, social links, and copyright -->
         <footer class="siteFooter">
             <div class="footerInner">
                 <div class="footerMain">
@@ -356,6 +378,7 @@ unset($_SESSION['msg']);
             </div>
         </footer>
 
+        <!-- Give JavaScript the product list from PHP, then load the script file -->
         <script>
             const dbProducts = <?php echo json_encode($products, JSON_UNESCAPED_SLASHES); ?>;
         </script>

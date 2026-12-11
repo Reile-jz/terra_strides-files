@@ -2,11 +2,13 @@
 session_start();
 require_once 'dbh.php';
 
+// Only signed-in users can see this page
 if (!isset($_SESSION['user_id'])) {
     header("Location: index.php#account");
     exit();
 }
 
+// Get every order that belongs to the signed-in user, newest first
 $user_id = (int) $_SESSION['user_id'];
 $sql = "SELECT o.order_id, p.title, o.selected_color, o.selected_size, o.total_amount, o.order_status, o.created_at
         FROM orders o
@@ -24,6 +26,7 @@ $result = mysqli_query($conn, $sql);
     <title>My Orders — Terra Strides</title>
 </head>
 <body>
+    <!-- Simple top bar with a link back to the store and logout -->
     <nav id="nav">
         <div class="navTop">
             <div class="navItem"><a href="index.php"><img src="./img/logo.png" alt="Terra Strides"></a></div>
@@ -34,6 +37,7 @@ $result = mysqli_query($conn, $sql);
         </div>
     </nav>
 
+    <!-- ORDER HISTORY LIST -->
     <section class="servicesSection">
         <div class="sectionHeader">
             <p class="eyebrow">Order History</p>
@@ -42,8 +46,10 @@ $result = mysqli_query($conn, $sql);
 
         <div class="serviceGrid" style="grid-template-columns:1fr;">
             <?php if (mysqli_num_rows($result) === 0): ?>
+                <!-- No orders found for this user -->
                 <div class="serviceCard"><p>No orders yet. <a href="index.php#product">Shop sneakers now</a>.</p></div>
             <?php else: ?>
+                <?php // Loop through each order row and print one card per order ?>
                 <?php while ($order = mysqli_fetch_assoc($result)): ?>
                     <div class="serviceCard" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
                         <div>

@@ -257,33 +257,49 @@ unset($_SESSION['admin_msg']);
     <title>Admin Panel - Terra Strides</title>
     <style>
         /* Simple self-contained styles so style.css is not touched */
+
+        /* ---------- Global page reset ---------- */
         * { box-sizing: border-box; }
         body { font-family: 'Lato', Arial, sans-serif; background: #f2f2f2; margin: 0; color: #222; }
+
+        /* ---------- Dark top navigation bar ---------- */
         .adminNav { background: #111; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
         .adminNav .brand { font-weight: 900; letter-spacing: 1px; text-decoration: none; color: #fff; }
         .adminNav .links { display: flex; gap: 16px; align-items: center; }
         .adminNav .links a { color: #fff; text-decoration: none; font-size: 14px; }
+
+        /* ---------- Page wrapper and message banner ---------- */
         .adminWrap { max-width: 1250px; margin: 24px auto; padding: 0 16px; }
         .adminMsg { background: #111; color: #fff; border-left: 5px solid #2e7d32; padding: 12px 16px; margin-bottom: 20px; }
+
+        /* ---------- White cards that hold each section ---------- */
         .adminCard { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 28px; }
         .adminCard h2 { margin-top: 0; font-size: 20px; }
+
+        /* ---------- Data tables for products and users ---------- */
         .adminTable { width: 100%; border-collapse: collapse; font-size: 13px; }
         .adminTable th, .adminTable td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
         .adminTable th { background: #eee; }
         .adminTable tr:nth-child(even) td { background: #fafafa; }
         .adminTable .desc { max-width: 190px; }
+
+        /* ---------- Add / edit forms ---------- */
         .adminForm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .adminForm .full { grid-column: 1 / -1; }
         .adminForm label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
         .adminForm input, .adminForm textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 14px; }
         .adminForm textarea { min-height: 80px; resize: vertical; }
         .currentImg { display: block; font-size: 11px; color: #666; margin-top: 4px; word-break: break-all; }
+
+        /* ---------- Coloured buttons (edit / delete / save / cancel) ---------- */
         .btn { display: inline-block; padding: 7px 12px; border: none; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; color: #fff; }
         .btn-edit { background: #1565c0; }
         .btn-delete { background: #c62828; }
         .btn-save { background: #2e7d32; }
         .btn-grey { background: #616161; }
         .actions { display: flex; gap: 6px; align-items: center; }
+
+        /* ---------- On small screens, forms become one column ---------- */
         @media (max-width: 700px) { .adminForm { grid-template-columns: 1fr; } }
     </style>
 </head>

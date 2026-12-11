@@ -1,8 +1,17 @@
+/* ============================================================
+   STYLE.CSS - all visual styling for the Terra Strides website
+   Sections: global, navigation, hero slider, features, product,
+   payment popup, new season, footer, about/services, auth/inquiry,
+   and responsive breakpoints for tablet and mobile.
+   ============================================================ */
+
+/* Global rule: make anchor jumps scroll smoothly instead of jumping instantly */
 html{
     scroll-behavior: smooth;
 }
 
 
+/* Body defaults: font, no outer spacing, and full page height */
 body  {
 
     font-family: 'lato', sans-serif;
@@ -29,11 +38,10 @@ body  {
 
 
 
-/* Navigation */
-
-
-
-
+/* ============================================================
+   NAVIGATION BAR
+   ============================================================ */
+/* Dark bar across the top of every page */
 nav {
 
     background-color: #111;
@@ -47,6 +55,7 @@ nav {
 
 
 
+/* Top row of the nav: logo on the left, search in the middle, links on the right */
 .navTop {
 
     display: flex;
@@ -59,6 +68,7 @@ nav {
 
 
 
+/* Grey rounded search box */
 .search {
 
     display: flex;
@@ -93,6 +103,7 @@ nav {
 
 
 
+/* "Shop More!" link under the search area */
 .shopMore {
 
     font-size: 20px;
@@ -105,6 +116,7 @@ nav {
 
 
 
+/* Bottom row of the nav: all product names side by side */
 .navBottom {
 
     display: flex;
@@ -118,6 +130,7 @@ nav {
 
 
 
+/* One clickable product name */
 .menuItem {
 
     margin: 20px;
@@ -142,6 +155,11 @@ nav {
 
 
 
+/* ============================================================
+   HERO SLIDER
+   Full-width image area with one slide per product.
+   ============================================================ */
+/* Outer slider area with a background photo and angled bottom edge */
 .slider {
 
     background: url("https://images.unsplash.com/photo-1650967601515-b114c2b1a1f4?q=80&w=872&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")center;
@@ -161,6 +179,7 @@ nav {
 
 
 
+/* Sneaker photo inside one slide */
 .sliderImg {
 
     width : 50%;
@@ -169,6 +188,7 @@ nav {
 }
 
 
+/* Moving track that holds all slides side by side */
 .sliderWrapper {
 
     display: flex;
@@ -181,6 +201,7 @@ nav {
 
 
 
+/* One full-width slide */
 .sliderItem {
 
     width: 100vw;
@@ -198,6 +219,7 @@ nav {
 
 
 
+/* Coloured circle placed behind the sneaker */
 .sliderBg {
     width: 750px;
     height: 750px;
@@ -208,6 +230,7 @@ nav {
 
 
 
+/* Big "NEW SEASON <product>" text on the right side of a slide */
 .sliderTitle{
     position: absolute;
     top: 15%;
@@ -222,6 +245,7 @@ nav {
 
 
 
+/* Big price number on the left side of a slide */
 .sliderPrice{
     position: absolute;
     top: 14%;
@@ -237,6 +261,7 @@ nav {
 
 
 
+/* "BUY NOW!" button on a slide, with a hover effect */
 .buyButton {
     position: absolute;
     top: 60%;
@@ -258,6 +283,7 @@ nav {
 
 
 
+/* Each slide gets a different circle colour (slides 1 to 6) */
 .sliderItem:nth-child(1) .sliderBg {
     background-color: royalblue;
 }
@@ -288,6 +314,7 @@ nav {
 
 
 
+/* Matching price colour per slide (slides 1 to 6) */
 .sliderItem:nth-child(1) .sliderPrice {
   color: royalblue;
 }
@@ -320,6 +347,10 @@ nav {
 
 
 
+/* ============================================================
+   FEATURE BADGES ROW (shipping, returns, payment, support)
+   ============================================================ */
+/* One icon + title + description column */
 .features {
     display: flex;
     flex-direction: column;
@@ -328,6 +359,7 @@ nav {
     text-align: center;
 }
 
+/* Four columns that hold the four feature badges */
 .feature {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -336,17 +368,20 @@ nav {
     padding: 44px 5vw;
 }
 
+/* Small icon in each feature badge */
 .featureImg {
     width: 50px;
     height: 50px;
     object-fit: contain;
 }
 
+/* Bold title in each feature badge */
 .featureTitle {
     font-size: 15px;
     font-weight: 600;
 }
 
+/* Grey description under each feature title */
 .featureDescription {
     font-size: 19px;
     font-weight: 400;
@@ -378,6 +413,12 @@ nav {
 
 
 
+/* ============================================================
+   FEATURED PRODUCT SECTION
+   Left: large shoe image. Right: title, price, description,
+   colors, sizes, and the BUY NOW button.
+   ============================================================ */
+/* Main product area, with an angled top and bottom edge */
 .product {
     margin-top: -110px;
     height: auto;
@@ -396,6 +437,11 @@ nav {
 
 
 
+/* ============================================================
+   CHECKOUT POPUP (payment form)
+   Hidden by default; app.js shows it when BUY NOW is clicked.
+   ============================================================ */
+/* White popup box in the middle of the product section */
 .payment{
     width: 500px;
     height: 500px;
@@ -414,6 +460,7 @@ nav {
 
 }
 
+/* Section title inside the checkout popup */
 .payTitle{
     color: darkgrey;
     font-size: 20px;
@@ -425,6 +472,7 @@ label{
     font-weight: 300;
 }
 
+/* Text inputs inside the checkout popup */
 .payInput{
     padding: 10px;
     margin: 10px 0px;
@@ -456,6 +504,7 @@ label{
 }
 
 
+/* Green "Checkout Product" button at the bottom of the popup */
 .payButton {
     position: absolute;
     height: 40px;
@@ -471,6 +520,7 @@ label{
 }
 
 
+/* Grey X button used to close the checkout popup */
 .close  {
     width: 20px;
     height: 20px;
@@ -498,6 +548,7 @@ label{
 
 
 
+/* Large product photo on the left */
 .productImg {
     width: 55%;
     position: relative;
@@ -506,12 +557,14 @@ label{
 
 }
 
+/* Short product description text */
 .productDescription {
     position: static;
     width: auto;
     padding: 0;
 }
 
+/* Right-side box that holds the product text */
 .productDetails {
     position: absolute;
     top: auto;
@@ -521,6 +574,7 @@ label{
     height: max-content;
 }
 
+/* Huge product name */
 .productTitle {
     position: relative;
     font-size: 75px;
@@ -529,6 +583,7 @@ label{
     left: 10%;
 }
 
+/* Product price */
 .productPrice {
     position: relative;
     right: auto;
@@ -546,6 +601,7 @@ label{
     left: 15%;
 }
 
+/* Row of round colour swatches */
 .colors {
     display: flex;
     position: absolute;
@@ -555,6 +611,7 @@ label{
 
 }
 
+/* Row of size buttons (42, 43, 44) */
 .sizes {
     display: flex;
     flex-direction: row;
@@ -565,6 +622,7 @@ label{
     gap: 8px;
 }
 
+/* One colour swatch; app.js changes its background colour */
 .color{
     width: 32px;
     height: 32px;
@@ -577,12 +635,14 @@ background-color: black;
     background-color: darkred;
 }
 
+/* BUY NOW / SIGN UP TO BUY button position */
 .productButton {
     position: absolute;
     top: 82%;
     left: 80%;
 }
 
+/* One size button */
 .size {
     display: flex;
     align-items: center;
@@ -594,6 +654,7 @@ background-color: black;
     font-size: 16px;
 }
 
+/* BUY NOW button size and colors */
 .productButton {
     float: right;
     padding: 10px 30px;
@@ -606,6 +667,7 @@ background-color: black;
 }
 
 
+/* BUY NOW button hover: turns white with black text */
 .productButton:hover {
     background-color:white;
     color:black;
@@ -621,6 +683,11 @@ background-color: black;
 
 
 
+/* ============================================================
+   NEW SEASON PROMO BANNER
+   Two photos with a black text box between them.
+   ============================================================ */
+/* Three-column grid: photo, text, photo */
 .newSeason {
     margin-top: 0;
     padding-top: 50px;
@@ -630,6 +697,7 @@ background-color: black;
     align-items: stretch;
 }
 
+/* One cell of the banner (photo or text) */
 .nsItem {
     box-sizing: border-box;
     flex: 1;
@@ -641,6 +709,7 @@ background-color: black;
     color: white;
 }
 
+/* Middle cell: stacked text and button */
 .nsItem:nth-child(2) {
     flex-direction: column;
     gap: 20px;
@@ -649,6 +718,7 @@ background-color: black;
     text-align: center;
 }
 
+/* Banner photo fills its cell */
 .nsImg {
     display: block;
     width: 100%;
@@ -657,6 +727,7 @@ background-color: black;
 }
 
 
+/* Big white banner titles */
 .nsTitle {
     margin: 0;
     font-size: 40px;
@@ -683,6 +754,7 @@ background-color: black;
     font-size: 30px;
 }
 
+/* Third banner title (largest) */
 .nsTitle:nth-of-type(3) {
     font-size: 50px;
 }
@@ -695,23 +767,30 @@ background-color: black;
 
 
 
+/* ============================================================
+   FOOTER
+   ============================================================ */
+/* Dark footer wrapper */
 .siteFooter {
     background-color: #111;
     color: white;
     padding: 40px 5vw 20px;
 }
 
+/* Centers the footer content and limits its width */
 .footerInner {
     max-width: 1280px;
     margin: 0 auto;
 }
 
+/* Top row (brand + links) and bottom row (copyright) layout */
 .footerMain,
 .footerBottom {
     display: flex;
     justify-content: space-between;
 }
 
+/* Top footer row with a thin divider line below */
 .footerMain {
     align-items: center;
     gap: 32px;
@@ -719,6 +798,7 @@ background-color: black;
     border-bottom: 1px solid #383838;
 }
 
+/* Big "TERRA STRIDES" footer brand text */
 .footerBrand {
     color: white;
     font-size: 24px;
@@ -726,16 +806,19 @@ background-color: black;
     text-decoration: none;
 }
 
+/* Quick links in the footer */
 .footerNav {
     display: flex;
     gap: 32px;
 }
 
+/* Social media links in the footer */
 .footerSocial {
     display: flex;
     gap: 18px;
 }
 
+/* Shared link style for every footer link */
 .footerNav a,
 .footerSocial a,
 .footerBottom a {
@@ -745,6 +828,7 @@ background-color: black;
     white-space: nowrap;
 }
 
+/* Footer link hover: white with underline */
 .footerNav a:hover,
 .footerSocial a:hover,
 .footerBottom a:hover {
@@ -753,12 +837,14 @@ background-color: black;
     text-underline-offset: 4px;
 }
 
+/* Bottom footer row: copyright and back-to-top link */
 .footerBottom {
     padding-top: 18px;
     color: #999;
     font-size: 12px;
 }
 
+/* "Choose Your Style!" button in the banner */
 .nsButton {
     padding: 16px;
     font-weight: 600;
@@ -772,6 +858,9 @@ background-color: black;
 
 
 
+/* ============================================================
+   RESPONSIVE: TABLET AND SMALLER (max width 960px)
+   ============================================================ */
 @media (max-width: 960px) {
     nav {
         padding: 16px 28px;
@@ -1042,6 +1131,10 @@ background-color: black;
 
 
 
+/* ============================================================
+   ABOUT / SERVICES / SIGN IN / INQUIRY SECTIONS
+   ============================================================ */
+/* Shared padding and light grey background for these sections */
 .aboutSection,
 .servicesSection,
 .authSection,
@@ -1050,6 +1143,7 @@ background-color: black;
     background-color: #f4f4f4;
 }
 
+/* About and inquiry two-column layout: text on the left, content on the right */
 .aboutWrap,
 .inquiryWrap {
     max-width: 1200px;
@@ -1065,6 +1159,7 @@ background-color: black;
     color: #111;
 }
 
+/* Small uppercase label above a section heading */
 .eyebrow {
     margin: 0 0 12px;
     font-size: 12px;
@@ -1074,6 +1169,7 @@ background-color: black;
     color: #666;
 }
 
+/* Big section headings */
 .aboutText h2,
 .sectionHeader h2,
 .inquiryText h2 {
@@ -1083,6 +1179,7 @@ background-color: black;
     font-weight: 900;
 }
 
+/* Paragraph text inside these sections */
 .aboutText p,
 .inquiryText p,
 .serviceCard p {
@@ -1092,11 +1189,13 @@ background-color: black;
     color: #4d4d4d;
 }
 
+/* Three small statistic boxes in the About section */
 .aboutStats {
     display: grid;
     gap: 16px;
 }
 
+/* White card around each statistic */
 .aboutStats div {
     background: #fff;
     border: 1px solid #e6e6e6;
@@ -1116,11 +1215,13 @@ background-color: black;
     font-size: 0.9rem;
 }
 
+/* Header area above the service cards */
 .sectionHeader {
     max-width: 1200px;
     margin: 0 auto 28px;
 }
 
+/* Four-column grid of service cards */
 .serviceGrid {
     max-width: 1200px;
     margin: 0 auto;
@@ -1129,6 +1230,7 @@ background-color: black;
     gap: 20px;
 }
 
+/* White card used for services and for each order on my_orders.php */
 .serviceCard {
     background: white;
     padding: 24px;
@@ -1142,6 +1244,7 @@ background-color: black;
     color: #111;
 }
 
+/* Two-column layout holding the Sign In and Sign Up cards */
 .authSection {
     max-width: 1200px;
     margin: 0 auto;
@@ -1152,6 +1255,7 @@ background-color: black;
     gap: 24px;
 }
 
+/* White card around the Sign In / Sign Up forms */
 .authCard {
     background: #fff;
     border: 1px solid #ebebeb;
@@ -1165,6 +1269,7 @@ background-color: black;
     font-weight: 900;
 }
 
+/* Stack the form fields vertically with even spacing */
 #signinForm,
 #signupForm,
 #inquiryForm {
@@ -1173,6 +1278,7 @@ background-color: black;
     gap: 10px;
 }
 
+/* Field labels inside the forms */
 #signinForm label,
 #signupForm label,
 #inquiryForm label {
@@ -1181,6 +1287,7 @@ background-color: black;
     color: #333;
 }
 
+/* Text inputs and textareas inside the forms */
 #signinForm input,
 #signupForm input,
 #inquiryForm input,
@@ -1194,6 +1301,7 @@ background-color: black;
     color: #111;
 }
 
+/* Darker border when the visitor clicks into a field */
 #signinForm input:focus,
 #signupForm input:focus,
 #inquiryForm input:focus,
@@ -1202,6 +1310,7 @@ background-color: black;
     border-color: #111;
 }
 
+/* Small red error text shown by app.js under an invalid field */
 .error-message {
     min-height: 18px;
     color: #d93025;
@@ -1209,6 +1318,7 @@ background-color: black;
     line-height: 1.4;
 }
 
+/* Black submit buttons inside the forms */
 #signinForm button,
 #signupForm button,
 #inquiryForm button {
@@ -1229,17 +1339,20 @@ background-color: black;
     background: #333;
 }
 
+/* Two fields side by side (name and email in the inquiry form) */
 .fieldRow {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
+/* Message box can be resized taller by the visitor */
 #inquiryForm textarea {
     resize: vertical;
     min-height: 120px;
 }
 
+/* White card around the inquiry form */
 .inquiryWrap {
     background: #fff;
     border: 1px solid #ebebeb;
@@ -1259,6 +1372,7 @@ background-color: black;
 
 
 
+/* Tablet layout for the about, inquiry, auth, and service grids */
 @media (max-width: 960px) {
     .aboutWrap,
     .inquiryWrap,
@@ -1291,6 +1405,10 @@ background-color: black;
 
 
 
+/* ============================================================
+   RESPONSIVE: MOBILE (max width 600px)
+   Most sections stack into one column and text gets smaller.
+   ============================================================ */
 @media (max-width: 600px) {
     .aboutSection,
     .servicesSection,
@@ -1534,6 +1652,9 @@ background-color: black;
 
 
 
+/* ============================================================
+   RESPONSIVE: SMALL PHONES (max width 380px)
+   ============================================================ */
 @media (max-width: 380px) {
     nav {
         padding-right: 12px;

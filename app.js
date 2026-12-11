@@ -1,9 +1,18 @@
+// ============================================================
+// APP.JS - all interactive behaviour for the store page
+// Handles the hero slider, color/size picker, checkout popup,
+// and client-side validation for the forms.
+// ============================================================
+
+// Read the product list that index.php printed as "dbProducts"
 const wrapper = document.querySelector(".sliderWrapper");
 const menuItems = document.querySelectorAll(".menuItem");
 const products = typeof dbProducts !== "undefined" ? dbProducts : [];
 
+// The product currently shown in the featured section (starts with the first one)
 let choosenProduct = products[0];
 
+// Page elements that get updated when a different product is chosen
 const currentProductImg = document.querySelector(".productImg");
 const currentProductTitle = document.querySelector(".productTitle");
 const currentProductPrice = document.querySelector(".productPrice");
@@ -11,10 +20,12 @@ const currentProductDescription = document.querySelector(".productDescription");
 const currentProductColors = document.querySelectorAll(".color");
 const currentProductSizes = document.querySelectorAll(".size");
 
+// Hidden checkout inputs that store the chosen product, color, and size
 const checkoutProductId = document.getElementById("checkoutProductId");
 const checkoutColor = document.getElementById("checkoutColor");
 const checkoutSize = document.getElementById("checkoutSize");
 
+// Fill the featured product area with one product's data
 function updateProductDetails(product) {
   if (!product) return;
 
@@ -39,8 +50,10 @@ function updateProductDetails(product) {
   });
 }
 
+// Show the first product as soon as the page loads
 updateProductDetails(choosenProduct);
 
+// Clicking a product name in the nav moves the slider and updates the details
 menuItems.forEach((item, index) => {
   item.addEventListener("click", () => {
     wrapper.style.transform = `translateX(${-100 * index}%)`;
@@ -49,6 +62,7 @@ menuItems.forEach((item, index) => {
   });
 });
 
+// Size buttons: highlight the selected size and save it in the hidden checkout input
 currentProductSizes.forEach((size) => {
   size.addEventListener("click", () => {
     currentProductSizes.forEach((s) => {
@@ -61,23 +75,36 @@ currentProductSizes.forEach((size) => {
   });
 });
 
+// ============================================================
+// CHECKOUT POPUP
+// BUY NOW opens the payment form; the X button closes it again.
+// ============================================================
 const productButton = document.querySelector(".productButton");
 const payment = document.querySelector(".payment");
 const close = document.querySelector(".close");
 
+// Open the checkout form
 productButton.addEventListener("click", () => {
   payment.style.display = "flex";
 });
 
+// Close the checkout form
 close.addEventListener("click", () => {
   payment.style.display = "none";
 });
 
+// ============================================================
+// FORM VALIDATION HELPERS
+// These show small red error messages under each input.
+// ============================================================
+
+// Simple email format check (something@something.something)
 function validateEmail(value) {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailPattern.test(value.trim());
 }
 
+// Put an error message under one field (or clear it when message is empty)
 function setFieldError(fieldId, message) {
   const field = document.getElementById(fieldId);
   const error = document.querySelector(`[data-for="${fieldId}"]`);
@@ -93,6 +120,9 @@ function setFieldError(fieldId, message) {
   }
 }
 
+// ============================================================
+// SIGN IN FORM VALIDATION
+// ============================================================
 const signinForm = document.getElementById("signinForm");
 if (signinForm) {
   signinForm.addEventListener("submit", (event) => {
@@ -124,6 +154,9 @@ if (signinForm) {
   });
 }
 
+// ============================================================
+// SIGN UP FORM VALIDATION
+// ============================================================
 const signupForm = document.getElementById("signupForm");
 if (signupForm) {
   signupForm.addEventListener("submit", (event) => {
@@ -174,6 +207,9 @@ if (signupForm) {
   });
 }
 
+// ============================================================
+// INQUIRY FORM VALIDATION
+// ============================================================
 const inquiryForm = document.getElementById("inquiryForm");
 if (inquiryForm) {
   inquiryForm.addEventListener("submit", (event) => {
