@@ -1,6 +1,6 @@
 <?php
 // ============================================================
-// ADMIN PANEL - products and users (create / read / update / delete)
+// ADMIN PANEL - products, users, and orders (create / read / update / delete)
 // ============================================================
 
 // Start the session so we can read who is logged in
@@ -46,6 +46,10 @@ function upload_image($field) {
     // Return the path that the database and the website will use
     return './img/' . $newname;
 }
+
+// ---------- ALLOWED ORDER STATUSES ----------
+// These must match the order_status enum in the database.
+$status_options = ['Pending', 'Payment Confirming', 'Processing', 'Out for Delivery', 'Delivered', 'Cancelled'];
 
 // ============================================================
 // HANDLE ALL POST ACTIONS (forms on this same page)
@@ -229,6 +233,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         header("Location: admin.php");
         exit();
     }
+
+    // ---------- ACTION 6: UPDATE ORDER STATUS ----------
+    // Changes an order's status (Pending, Payment Confirming, Out for Delivery, etc.)
+    if ($action === 'update_order_status') {
+        // Read the target order ID and the chosen status from the form
+        $order_id   = (int) ($_POST['order_id'] ?? 0);
+        $new_status = $_POST['order_status'] ?? '';
+
+        // Only accept a status from the allowed list so invalid values cannot be saved
+        if (!in_array($new_status, $status_options, true)) {
+            $_SESSION['admin_msg'] = "Invalid order status.";
+        }
+        else {
+            // Escape the string and update the order_status column in the database
+            $safe_status = mysqli_real_escape_string($conn, $new_status);
+            if (mysqli_query($conn, "UPDATE orders SET order_status = '$safe_status' WHERE order_id = $order_id")) {
+                $_SESSION['admin_msg'] = "Order #$order_id status updated to $safe_status.";
+            } else {
+                $_SESSION['admin_msg'] = "Could not update the order status.";
+            }
+        }
+
+        // Redirect back so refreshing the page does not re-submit the form
+        header("Location: admin.php");
+        exit();
+    }
+
+    // ---------- ACTION 7: DELETE ORDER ----------
+    // Permanently removes a customer order row from the orders table
+    if ($action === 'delete_order') {
+        // Cast order_id to an integer for safe SQL usage
+        $order_id = (int) ($_POST['order_id'] ?? 0);
+
+        // Delete the matching order record and save a status banner message
+        if (mysqli_query($conn, "DELETE FROM orders WHERE order_id = $order_id")) {
+            $_SESSION['admin_msg'] = "Order #$order_id deleted.";
+        } else {
+            $_SESSION['admin_msg'] = "Could not delete order.";
+        }
+
+        // Redirect back so refreshing the page does not re-submit the delete action
+        header("Location: admin.php");
+        exit();
+    }
 }
 
 // ---------- LOAD THE PRODUCT BEING EDITED (if any) ----------
@@ -244,6 +292,14 @@ $products_res = mysqli_query($conn, "SELECT * FROM products ORDER BY product_id 
 
 // ---------- LOAD ALL USERS FOR THE TABLE ----------
 $users_res = mysqli_query($conn, "SELECT user_id, full_name, email, created_at, is_admin FROM users ORDER BY user_id ASC");
+
+// ---------- LOAD ALL ORDERS FOR THE TABLE (ORDER HISTORY) ----------
+// Join products so each row shows the shoe title along with customer and item details.
+// Ordered newest/highest at the top down to oldest/lowest at the bottom.
+$orders_res = mysqli_query($conn, "SELECT o.order_id, o.customer_name, o.phone, o.address, o.selected_color, o.selected_size, o.total_amount, o.order_status, o.created_at, p.title
+                                   FROM orders o
+                                   INNER JOIN products p ON o.product_id = p.product_id
+                                   ORDER BY o.created_at DESC, o.order_id DESC");
 
 // ---------- GRAB ONE-TIME MESSAGE (same pattern as index.php) ----------
 $msg = $_SESSION['admin_msg'] ?? null;
@@ -298,6 +354,9 @@ unset($_SESSION['admin_msg']);
         .btn-save { background: #2e7d32; }
         .btn-grey { background: #616161; }
         .actions { display: flex; gap: 6px; align-items: center; }
+
+        /* ---------- Status dropdown inside the orders table ---------- */
+        .adminTable select { padding: 7px 8px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 13px; }
 
         /* ---------- On small screens, forms become one column ---------- */
         @media (max-width: 700px) { .adminForm { grid-template-columns: 1fr; } }
@@ -509,6 +568,72 @@ unset($_SESSION['admin_msg']);
                     <button type="submit" class="btn btn-save">Create User</button>
                 </div>
             </form>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- ORDERS CARD (FULL ORDER HISTORY: NEWEST TOP, OLDEST BOTTOM)    -->
+        <!-- ============================================================ -->
+        <div class="adminCard">
+            <h2>Orders</h2>
+
+            <!-- Order history table: newest/highest at the top, oldest at the bottom -->
+            <div style="overflow-x:auto;">
+                <table class="adminTable">
+                    <tr>
+                        <th>order_id</th>
+                        <th>customer_name</th>
+                        <th>phone</th>
+                        <th>address</th>
+                        <th>product</th>
+                        <th>color / size</th>
+                        <th>total_amount</th>
+                        <th>created_at</th>
+                        <th>Actions</th>
+                    </tr>
+
+                    <?php if (mysqli_num_rows($orders_res) === 0): ?>
+                        <tr><td colspan="9">No orders yet.</td></tr>
+                    <?php else: ?>
+                        <!-- Loop through every order row from most recent to oldest -->
+                        <?php while ($o = mysqli_fetch_assoc($orders_res)): ?>
+                            <tr>
+                                <td><?php echo (int) $o['order_id']; ?></td>
+                                <td><?php echo htmlspecialchars($o['customer_name']); ?></td>
+                                <td><?php echo htmlspecialchars($o['phone']); ?></td>
+                                <td class="desc"><?php echo htmlspecialchars($o['address']); ?></td>
+                                <td><?php echo htmlspecialchars($o['title']); ?></td>
+                                <td><?php echo htmlspecialchars($o['selected_color']); ?> / <?php echo htmlspecialchars($o['selected_size']); ?></td>
+                                <td>$<?php echo number_format((float) $o['total_amount'], 2); ?></td>
+                                <td><?php echo htmlspecialchars($o['created_at']); ?></td>
+                                <td>
+                                    <div class="actions">
+                                        <!-- Update status form: pick a new status and press Update -->
+                                        <form method="POST" action="admin.php" class="actions">
+                                            <input type="hidden" name="action" value="update_order_status">
+                                            <input type="hidden" name="order_id" value="<?php echo (int) $o['order_id']; ?>">
+                                            <select name="order_status">
+                                                <?php foreach ($status_options as $status_option): ?>
+                                                    <option value="<?php echo htmlspecialchars($status_option); ?>" <?php echo ($o['order_status'] === $status_option) ? 'selected' : ''; ?>>
+                                                        <?php echo htmlspecialchars($status_option); ?>
+                                                    </option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <button type="submit" class="btn btn-save">Update</button>
+                                        </form>
+
+                                        <!-- Delete order form: asks for confirmation before deleting -->
+                                        <form method="POST" action="admin.php" onsubmit="return confirm('Delete Order #<?php echo (int) $o['order_id']; ?>?');">
+                                            <input type="hidden" name="action" value="delete_order">
+                                            <input type="hidden" name="order_id" value="<?php echo (int) $o['order_id']; ?>">
+                                            <button type="submit" class="btn btn-delete">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endwhile; ?>
+                    <?php endif; ?>
+                </table>
+            </div>
         </div>
 
     </div>

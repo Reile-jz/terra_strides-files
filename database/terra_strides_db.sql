@@ -61,7 +61,7 @@ CREATE TABLE `orders` (
   `selected_size` varchar(10) NOT NULL,
   `total_amount` decimal(10,2) NOT NULL,
   `card_last4` varchar(4) NOT NULL,
-  `order_status` enum('Pending','Shipped','Delivered','Cancelled') NOT NULL DEFAULT 'Pending',
+  `order_status` enum('Pending','Payment Confirming','Processing','Out for Delivery','Delivered','Cancelled') NOT NULL DEFAULT 'Pending',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
